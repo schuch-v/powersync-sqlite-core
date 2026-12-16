@@ -1,0 +1,4 @@
+module PowerSyncSQLiteCore {
+    header "powersync_sqlite_core.h"
+    export *
+}
