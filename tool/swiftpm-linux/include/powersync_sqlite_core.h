@@ -1,5 +1,5 @@
-#ifndef POWERSYNC_LINUX_CORE_POWERSYNC_H
-#define POWERSYNC_LINUX_CORE_POWERSYNC_H
+#ifndef POWERSYNC_SQLITE_CORE_H
+#define POWERSYNC_SQLITE_CORE_H
 
 #include <sqlite3.h>
 
@@ -18,4 +18,4 @@ static inline int powersync_register_extension(void) {
 }
 #endif
 
-#endif /* POWERSYNC_LINUX_CORE_POWERSYNC_H */
+#endif /* POWERSYNC_SQLITE_CORE_H */

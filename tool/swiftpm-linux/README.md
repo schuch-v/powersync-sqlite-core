@@ -1,8 +1,8 @@
 # SwiftPM Linux artifact bundle
 
-`PowerSyncLinuxCore.artifactbundle.zip` packages the GNU/Linux x86-64 and AArch64
+`PowerSyncSQLiteCore.artifactbundle.zip` packages the GNU/Linux x86-64 and AArch64
 outputs of `tool/build_linux.sh` as an [SE-0482] static library. The
-`PowerSyncLinuxCore` C module exposes the loadable extension's
+`PowerSyncSQLiteCore` C module exposes the loadable extension's
 `sqlite3_powersync_init` entry point and `powersync_register_extension()`.
 Call the helper before opening SQLite connections. The consuming target needs
 SQLite development headers and should link the system `sqlite3` library.
@@ -18,8 +18,8 @@ To dry-run packaging from the root of the checkout that produced the inputs
 python3 tool/swiftpm-linux/package.py \
   --libraries /path/to/linux-library \
   --sbom /path/to/bom.json \
-  --output /tmp/PowerSyncLinuxCore.artifactbundle.zip
-swift package compute-checksum /tmp/PowerSyncLinuxCore.artifactbundle.zip
+  --output /tmp/PowerSyncSQLiteCore.artifactbundle.zip
+swift package compute-checksum /tmp/PowerSyncSQLiteCore.artifactbundle.zip
 ```
 
 `--libraries` is the directory containing `libpowersync_x64.linux.a` and

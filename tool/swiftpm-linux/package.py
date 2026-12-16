@@ -17,7 +17,7 @@ from zipfile import ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-NAME = "PowerSyncLinuxCore"
+NAME = "PowerSyncSQLiteCore"
 BUNDLE = f"{NAME}.artifactbundle"
 ARCHIVES = {
     "x86_64-unknown-linux-gnu": ("libpowersync_x64.linux.a", "Advanced Micro Devices X86-64"),
@@ -186,7 +186,7 @@ def package_files(libraries, sbom_path):
         "NOTICE": (ROOT / "NOTICE").read_bytes(),
         "bom.json": stable_sbom(sbom_path, version, sources["runtimeCrates"]),
         "include/module.modulemap": (HERE / "include/module.modulemap").read_bytes(),
-        "include/powersync.h": (HERE / "include/powersync.h").read_bytes(),
+        "include/powersync_sqlite_core.h": (HERE / "include/powersync_sqlite_core.h").read_bytes(),
         "THIRD-PARTY-NOTICES.md": (HERE / "THIRD-PARTY-NOTICES.md").read_bytes(),
         "licenses/sources.json": sources_path.read_bytes(),
         "licenses/Cargo.lock": (ROOT / "Cargo.lock").read_bytes(),

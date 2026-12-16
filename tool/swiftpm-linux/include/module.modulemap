@@ -1,4 +1,4 @@
-module PowerSyncLinuxCore {
-    header "powersync.h"
+module PowerSyncSQLiteCore {
+    header "powersync_sqlite_core.h"
     export *
 }

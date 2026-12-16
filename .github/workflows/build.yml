@@ -367,7 +367,7 @@ jobs:
         run: |
           python3 tool/swiftpm-linux/package.py \
             --libraries artifacts --sbom bom.json \
-            --output artifacts/PowerSyncLinuxCore.artifactbundle.zip
+            --output artifacts/PowerSyncSQLiteCore.artifactbundle.zip
 
       - name: Upload SwiftPM Linux artifact bundle
         uses: actions/upload-artifact@v7
@@ -375,7 +375,7 @@ jobs:
         with:
           name: swiftpm-linux
           retention-days: 14
-          path: artifacts/PowerSyncLinuxCore.artifactbundle.zip
+          path: artifacts/PowerSyncSQLiteCore.artifactbundle.zip
           if-no-files-found: error
 
       - name: Download build artifacts
