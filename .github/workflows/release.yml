@@ -159,6 +159,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           artifact-ids: ${{ needs.build_libs.outputs.libs_linux }}
+      - name: Download SwiftPM Linux artifact bundle
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.build_libs.outputs.swiftpm_linux }}
       - name: Download macOS libraries
         uses: actions/download-artifact@v8
         with:
@@ -192,6 +196,7 @@ jobs:
           gh release upload "${TAG}" *.dylib
           gh release upload "${TAG}" *.so
           gh release upload "${TAG}" static_libs.zip
+          gh release upload "${TAG}" PowerSyncLinuxCore.artifactbundle.zip
           gh release upload "${TAG}" bom.json
 
   publish_wasm:
