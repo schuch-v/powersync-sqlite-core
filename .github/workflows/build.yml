@@ -22,6 +22,9 @@ on:
       libs_linux:
         description: "Artifact ID of the uploaded linux-library artifact"
         value: ${{ jobs.libs_linux.outputs.artifact_id }}
+      swiftpm_linux:
+        description: "Artifact ID of the SwiftPM Linux artifact bundle ZIP"
+        value: ${{ jobs.attest.outputs.swiftpm_linux_artifact_id }}
       libs_macos:
         description: "Artifact ID of the uploaded macos-library artifact"
         value: ${{ jobs.libs_macos.outputs.artifact_id }}
@@ -322,6 +325,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       artifact_id: ${{ steps.upload_sbom.outputs.artifact-id }}
+      swiftpm_linux_artifact_id: ${{ steps.upload_swiftpm_linux.outputs.artifact-id }}
     permissions:
       id-token: write # Needed to mint the OIDC token used to sign the attestation.
       attestations: write # Needed to publish the attestation.
@@ -353,6 +357,27 @@ jobs:
           retention-days: 14
           path: bom.json
 
+      - name: Download Linux build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          artifact-ids: ${{ needs.libs_linux.outputs.artifact_id }}
+
+      - name: Package SwiftPM Linux artifact bundle
+        run: |
+          python3 tool/swiftpm-linux/package.py \
+            --libraries artifacts --sbom bom.json \
+            --output artifacts/PowerSyncSQLiteCore.artifactbundle.zip
+
+      - name: Upload SwiftPM Linux artifact bundle
+        uses: actions/upload-artifact@v7
+        id: upload_swiftpm_linux
+        with:
+          name: swiftpm-linux
+          retention-days: 14
+          path: artifacts/PowerSyncSQLiteCore.artifactbundle.zip
+          if-no-files-found: error
+
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         if: ${{ inputs.attest }}
@@ -360,7 +385,6 @@ jobs:
           path: artifacts
           merge-multiple: true
           artifact-ids: >-
-            ${{ needs.libs_linux.outputs.artifact_id }},
             ${{ needs.libs_macos.outputs.artifact_id }},
             ${{ needs.libs_windows.outputs.artifact_id }},
             ${{ needs.libs_android.outputs.artifact_id }},
